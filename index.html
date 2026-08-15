@@ -9,16 +9,49 @@
 <body>
 
   <header id="currency-bar">
-    <span>두비: <span id="cur-doobi">0</span></span>
-    <span>크리스탈: <span id="cur-crystal">0</span></span>
-    <span>코인: <span id="cur-coin">0</span></span>
+    <div class="currency-chip">
+      <span class="cur-icon">💧</span>
+      <span class="cur-label">두비</span>
+      <span class="cur-value" id="cur-doobi">0</span><span class="cur-unit">개</span>
+    </div>
+    <div class="currency-chip">
+      <span class="cur-icon">💎</span>
+      <span class="cur-label">크리스탈</span>
+      <span class="cur-value" id="cur-crystal">0</span><span class="cur-unit">개</span>
+    </div>
+    <div class="currency-chip">
+      <span class="cur-icon">🪙</span>
+      <span class="cur-label">코인</span>
+      <span class="cur-value" id="cur-coin">0</span><span class="cur-unit">개</span>
+    </div>
+    <button id="btn-menu-toggle" class="menu-toggle" type="button">☰ <span>메뉴</span></button>
   </header>
 
   <main id="screen-container">
 
     <section id="screen-village" class="screen">
-      <h1>마을</h1>
-      <button id="btn-solo" class="primary-btn">혼자하기 - 출동!</button>
+      <div class="side-rail">
+        <div class="rail-group">
+          <button class="rail-mini" type="button"><span class="rail-icon-glyph">⚙️</span><small>설정</small></button>
+          <button class="rail-mini" type="button"><span class="rail-icon-glyph">✉️</span><small>편지</small></button>
+          <button class="rail-mini" type="button"><span class="rail-icon-glyph">❓</span><small>도움말</small></button>
+          <button class="rail-mini" type="button"><span class="rail-icon-glyph">📢</span><small>공지</small></button>
+        </div>
+        <button class="rail-icon" type="button"><span class="rail-icon-glyph">🚩</span><small>퀘스트</small></button>
+        <button class="rail-icon locked" type="button"><span class="rail-icon-glyph">🎁</span><small>이벤트</small></button>
+        <button class="rail-icon" type="button"><span class="rail-icon-glyph">🎒</span><small>가방</small></button>
+      </div>
+
+      <div class="village-hero">
+        <h1>1. 주사위 마을</h1>
+        <p class="flavor-text">(원래 마을보단 시끄러워졌다.)</p>
+        <div class="village-illustration" aria-hidden="true">🎲 🎲</div>
+      </div>
+
+      <button id="btn-solo" class="primary-btn">
+        <span class="btn-sub">혼자하기</span>
+        <span class="btn-main">출동!</span>
+      </button>
     </section>
 
     <section id="screen-shop" class="screen" hidden>
@@ -27,34 +60,59 @@
 
       <section class="exchange-panel">
         <h2>환전</h2>
-        <div class="exchange-row">
-          <span>크리스탈 5 → 코인 100</span>
-          <button id="btn-crystal-to-coin">환전</button>
+        <div class="exchange-cards">
+          <button class="exchange-card" id="btn-crystal-to-coin" type="button">
+            <span class="ex-item"><span class="ex-icon">💎</span><span class="ex-label">크리스탈</span><span class="ex-amount">x5</span></span>
+            <span class="ex-arrow">→</span>
+            <span class="ex-item"><span class="ex-icon">🪙</span><span class="ex-label">코인</span><span class="ex-amount">x100</span></span>
+          </button>
+          <button class="exchange-card" id="btn-coin-to-crystal" type="button">
+            <span class="ex-item"><span class="ex-icon">🪙</span><span class="ex-label">코인</span><span class="ex-amount">x100</span></span>
+            <span class="ex-arrow">→</span>
+            <span class="ex-item"><span class="ex-icon">💎</span><span class="ex-label">크리스탈</span><span class="ex-amount">x5</span></span>
+          </button>
+          <button class="exchange-card" id="btn-coin-to-ruby" type="button">
+            <span class="ex-item"><span class="ex-icon">🪙</span><span class="ex-label">코인</span><span class="ex-amount">x50</span></span>
+            <span class="ex-arrow">→</span>
+            <span class="ex-item"><span class="ex-icon">🔺</span><span class="ex-label">루비</span><span class="ex-amount">x3</span></span>
+          </button>
         </div>
-        <div class="exchange-row">
-          <span>코인 100 → 크리스탈 5</span>
-          <button id="btn-coin-to-crystal">환전</button>
-        </div>
-        <div class="exchange-row">
-          <span>코인 50 → 루비 3 (보유 루비: <span id="cur-ruby">0</span>)</span>
-          <button id="btn-coin-to-ruby">환전</button>
-        </div>
+        <p class="ruby-owned">보유 루비: <span id="cur-ruby">0</span>개</p>
       </section>
 
       <section class="dice-panel">
         <h2>다이스 구매</h2>
-        <div id="dice-list"></div>
+        <div id="dice-list" class="dice-grid"></div>
       </section>
     </section>
 
   </main>
 
   <nav id="bottom-menu">
-    <button data-menu="shop">상점</button>
-    <button data-menu="battle">전투</button>
-    <button data-menu="upgrade">업그레이드</button>
-    <button data-menu="pokemon" class="locked">포켓몬</button>
-    <button data-menu="hardmode" class="locked">하드모드</button>
+    <button data-menu="pokemon" class="locked">
+      <span class="lock-condition">15챕터 이후 잠금해제</span>
+      <span class="menu-icon">🐾</span>
+      <span class="menu-label">포켓몬</span>
+      <span class="lock-status">현재 잠금</span>
+    </button>
+    <button data-menu="shop">
+      <span class="menu-icon">🏪</span>
+      <span class="menu-label">상점</span>
+    </button>
+    <button data-menu="battle">
+      <span class="menu-icon">⚔️</span>
+      <span class="menu-label">전투</span>
+    </button>
+    <button data-menu="upgrade">
+      <span class="menu-icon">⬆️</span>
+      <span class="menu-label">업그레이드</span>
+    </button>
+    <button data-menu="hardmode" class="locked">
+      <span class="lock-condition">10챕터 이상 잠금해제</span>
+      <span class="menu-icon">👹</span>
+      <span class="menu-label">하드모드</span>
+      <span class="lock-status">현재 잠금</span>
+    </button>
   </nav>
 
   <script src="js/state.js"></script>

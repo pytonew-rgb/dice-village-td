@@ -14,11 +14,54 @@ body {
 
 #currency-bar {
   display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 24px;
-  padding: 12px;
+  gap: 0;
+  padding: 10px 12px;
   background: #10151d;
   font-weight: bold;
+}
+
+.currency-chip {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 0 16px;
+  border-right: 1px solid #3a4b5f;
+  font-size: 0.9rem;
+}
+
+.currency-chip:first-child {
+  padding-left: 0;
+}
+
+.cur-icon {
+  font-size: 1rem;
+}
+
+.cur-label {
+  color: #b7c2cf;
+  font-weight: normal;
+}
+
+.cur-unit {
+  color: #b7c2cf;
+  font-weight: normal;
+  font-size: 0.85em;
+}
+
+.menu-toggle {
+  margin-left: auto;
+  background: none;
+  border: 1px solid #3a4b5f;
+  color: #f0f0f0;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
 }
 
 #screen-container {
@@ -27,22 +70,112 @@ body {
   max-width: 480px;
   margin: 0 auto;
   width: 100%;
+  position: relative;
 }
 
 .screen h1 {
   margin-top: 0;
 }
 
-.primary-btn {
-  display: block;
-  width: 100%;
-  padding: 16px;
+/* 마을 화면: 우측 아이콘 레일 */
+.side-rail {
+  position: absolute;
+  top: 0;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.rail-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  padding: 6px;
+  background: #2a3849;
+  border-radius: 8px;
+}
+
+.rail-mini,
+.rail-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  color: #f0f0f0;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.rail-icon {
+  background: #2a3849;
+  border-radius: 8px;
+  padding: 8px;
+  width: 56px;
+}
+
+.rail-mini .rail-icon-glyph,
+.rail-icon .rail-icon-glyph {
   font-size: 1.1rem;
+}
+
+.rail-mini small,
+.rail-icon small {
+  font-size: 0.65rem;
+  color: #b7c2cf;
+}
+
+.rail-icon.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 마을 화면: 중앙 히어로 영역 */
+.village-hero {
+  text-align: center;
+  padding-top: 16px;
+}
+
+.flavor-text {
+  color: #8896a6;
+  font-size: 0.85rem;
+  margin-top: -8px;
+}
+
+.village-illustration {
+  margin: 16px auto;
+  max-width: 320px;
+  padding: 32px 0;
+  font-size: 2.5rem;
+  text-align: center;
+  background: linear-gradient(180deg, #2a3849, #1b2733);
+  border-radius: 12px;
+}
+
+.primary-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 12px 16px 16px;
   background: #e07b39;
   color: #fff;
   border: none;
   border-radius: 8px;
   cursor: pointer;
+}
+
+.primary-btn .btn-sub {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.primary-btn .btn-main {
+  font-size: 1.3rem;
+  font-weight: bold;
 }
 
 .exchange-panel,
@@ -53,28 +186,96 @@ body {
   border-radius: 8px;
 }
 
-.exchange-row,
-.dice-row {
+.exchange-cards {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exchange-card {
+  display: flex;
   align-items: center;
-  padding: 8px 0;
-  border-bottom: 1px solid #3a4b5f;
-}
-
-.exchange-row:last-child,
-.dice-row:last-child {
-  border-bottom: none;
-}
-
-.exchange-row button,
-.dice-row button {
-  padding: 6px 14px;
-  border: none;
-  border-radius: 6px;
-  background: #4a7dfc;
-  color: #fff;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #3a4b5f;
+  border-radius: 8px;
+  background: #1e2a38;
+  color: #f0f0f0;
   cursor: pointer;
+}
+
+.ex-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 72px;
+}
+
+.ex-icon {
+  font-size: 1.3rem;
+}
+
+.ex-label {
+  font-size: 0.75rem;
+  color: #b7c2cf;
+}
+
+.ex-amount {
+  font-weight: bold;
+}
+
+.ex-arrow {
+  color: #8896a6;
+  font-size: 1.1rem;
+}
+
+.ruby-owned {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: #b7c2cf;
+}
+
+.dice-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dice-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 76px;
+  padding: 8px 4px;
+  border: 2px solid var(--dice-color, #4a7dfc);
+  border-radius: 10px;
+  background: #1e2a38;
+  color: #f0f0f0;
+  cursor: pointer;
+}
+
+.dice-tile--free {
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  justify-content: center;
+}
+
+.dice-icon {
+  font-size: 1.4rem;
+}
+
+.dice-name {
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.dice-price,
+.dice-owned {
+  font-size: 0.65rem;
+  color: #b7c2cf;
 }
 
 #btn-back-village {
@@ -94,7 +295,12 @@ body {
 
 #bottom-menu button {
   flex: 1;
-  padding: 14px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 6px 4px 10px;
   background: none;
   border: none;
   border-top: 2px solid transparent;
@@ -106,7 +312,25 @@ body {
   background: #202b39;
 }
 
+#bottom-menu .menu-icon {
+  font-size: 1.2rem;
+}
+
+#bottom-menu .menu-label {
+  font-size: 0.75rem;
+}
+
 #bottom-menu button.locked {
   color: #667;
   cursor: not-allowed;
+}
+
+#bottom-menu .lock-condition {
+  font-size: 0.6rem;
+  color: #667;
+}
+
+#bottom-menu .lock-status {
+  font-size: 0.65rem;
+  color: #a04b4b;
 }

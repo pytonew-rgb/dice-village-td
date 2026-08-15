@@ -19,6 +19,27 @@ Game.village = (function () {
     }
   }
 
+  function bindSideRail() {
+    document.querySelectorAll(".side-rail button:not(.locked)").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        Game.ui.showMessage("준비중입니다");
+      });
+    });
+
+    document.querySelectorAll(".side-rail button.locked").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        Game.ui.showMessage("챕터 조건 미달");
+      });
+    });
+
+    var menuToggle = document.getElementById("btn-menu-toggle");
+    if (menuToggle) {
+      menuToggle.addEventListener("click", function () {
+        Game.ui.showMessage("준비중입니다");
+      });
+    }
+  }
+
   function init() {
     var buttons = document.querySelectorAll("#bottom-menu button[data-menu]");
     buttons.forEach(function (btn) {
@@ -30,6 +51,8 @@ Game.village = (function () {
     document.getElementById("btn-solo").addEventListener("click", function () {
       Game.ui.showMessage("출동! (준비중인 기능입니다)");
     });
+
+    bindSideRail();
   }
 
   return { init: init };

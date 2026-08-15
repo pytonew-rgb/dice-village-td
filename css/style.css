@@ -1,0 +1,112 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+  background: #1e2a38;
+  color: #f0f0f0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#currency-bar {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 12px;
+  background: #10151d;
+  font-weight: bold;
+}
+
+#screen-container {
+  flex: 1;
+  padding: 24px;
+  max-width: 480px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.screen h1 {
+  margin-top: 0;
+}
+
+.primary-btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  font-size: 1.1rem;
+  background: #e07b39;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.exchange-panel,
+.dice-panel {
+  margin-top: 20px;
+  padding: 12px;
+  background: #2a3849;
+  border-radius: 8px;
+}
+
+.exchange-row,
+.dice-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #3a4b5f;
+}
+
+.exchange-row:last-child,
+.dice-row:last-child {
+  border-bottom: none;
+}
+
+.exchange-row button,
+.dice-row button {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #4a7dfc;
+  color: #fff;
+  cursor: pointer;
+}
+
+#btn-back-village {
+  margin-bottom: 12px;
+  background: none;
+  border: 1px solid #55677d;
+  color: #f0f0f0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#bottom-menu {
+  display: flex;
+  background: #10151d;
+}
+
+#bottom-menu button {
+  flex: 1;
+  padding: 14px 0;
+  background: none;
+  border: none;
+  border-top: 2px solid transparent;
+  color: #f0f0f0;
+  cursor: pointer;
+}
+
+#bottom-menu button:hover {
+  background: #202b39;
+}
+
+#bottom-menu button.locked {
+  color: #667;
+  cursor: not-allowed;
+}

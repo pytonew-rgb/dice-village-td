@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dice Village TD</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header id="currency-bar">
+    <span>두비: <span id="cur-doobi">0</span></span>
+    <span>크리스탈: <span id="cur-crystal">0</span></span>
+    <span>코인: <span id="cur-coin">0</span></span>
+  </header>
+
+  <main id="screen-container">
+
+    <section id="screen-village" class="screen">
+      <h1>마을</h1>
+      <button id="btn-solo" class="primary-btn">혼자하기 - 출동!</button>
+    </section>
+
+    <section id="screen-shop" class="screen" hidden>
+      <h1>상점</h1>
+      <button id="btn-back-village">← 마을로</button>
+
+      <section class="exchange-panel">
+        <h2>환전</h2>
+        <div class="exchange-row">
+          <span>크리스탈 5 → 코인 100</span>
+          <button id="btn-crystal-to-coin">환전</button>
+        </div>
+        <div class="exchange-row">
+          <span>코인 100 → 크리스탈 5</span>
+          <button id="btn-coin-to-crystal">환전</button>
+        </div>
+        <div class="exchange-row">
+          <span>코인 50 → 루비 3 (보유 루비: <span id="cur-ruby">0</span>)</span>
+          <button id="btn-coin-to-ruby">환전</button>
+        </div>
+      </section>
+
+      <section class="dice-panel">
+        <h2>다이스 구매</h2>
+        <div id="dice-list"></div>
+      </section>
+    </section>
+
+  </main>
+
+  <nav id="bottom-menu">
+    <button data-menu="shop">상점</button>
+    <button data-menu="battle">전투</button>
+    <button data-menu="upgrade">업그레이드</button>
+    <button data-menu="pokemon" class="locked">포켓몬</button>
+    <button data-menu="hardmode" class="locked">하드모드</button>
+  </nav>
+
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/village.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
